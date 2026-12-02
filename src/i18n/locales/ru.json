@@ -783,7 +783,8 @@
     "retryFallback": "Произошла ошибка. Повторите попытку",
     "replyPlaceholder": "Ответьте, чтобы продолжить…",
     "noResponseFallback": "Agent не ответил",
-    "followUpPlaceholder": "Попросите внести изменения или нажмите Enter, чтобы принять"
+    "followUpPlaceholder": "Попросите внести изменения или нажмите Enter, чтобы принять",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "Пользовательский системный промпт",
       "desc": "Дополнительные инструкции, добавляемые к системному промпту по умолчанию"
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "Показывать заголовки вкладок по умолчанию",

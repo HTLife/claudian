@@ -783,7 +783,8 @@
     "retryFallback": "出错了，请重试",
     "replyPlaceholder": "回复以继续…",
     "noResponseFallback": "Agent 未返回响应",
-    "followUpPlaceholder": "提出修改要求，或按 Enter 接受"
+    "followUpPlaceholder": "提出修改要求，或按 Enter 接受",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "自定义系统提示词",
       "desc": "附加到默认系统提示词的额外指令"
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "默认显示标签页标题",

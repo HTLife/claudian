@@ -783,7 +783,8 @@
     "retryFallback": "エラーが発生しました。もう一度お試しください",
     "replyPlaceholder": "返信して続行…",
     "noResponseFallback": "Agent から応答がありません",
-    "followUpPlaceholder": "変更を依頼するか、Enter で承認"
+    "followUpPlaceholder": "変更を依頼するか、Enter で承認",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "カスタムシステムプロンプト",
       "desc": "デフォルトのシステムプロンプトの末尾に追加する指示です。"
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "タブのタイトルをデフォルトで表示",

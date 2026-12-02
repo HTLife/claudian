@@ -783,7 +783,8 @@
     "retryFallback": "오류가 발생했습니다. 다시 시도하세요",
     "replyPlaceholder": "계속하려면 답변을 입력하세요…",
     "noResponseFallback": "Agent가 응답하지 않았습니다",
-    "followUpPlaceholder": "변경 사항을 요청하거나 Enter 키를 눌러 수락"
+    "followUpPlaceholder": "변경 사항을 요청하거나 Enter 키를 눌러 수락",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "사용자 지정 시스템 프롬프트",
       "desc": "기본 시스템 프롬프트 뒤에 추가할 지침입니다."
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "탭 제목을 기본으로 표시",

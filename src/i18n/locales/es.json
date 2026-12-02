@@ -783,7 +783,8 @@
     "retryFallback": "Ha ocurrido un error. Inténtalo de nuevo",
     "replyPlaceholder": "Responde para continuar…",
     "noResponseFallback": "El Agent no respondió",
-    "followUpPlaceholder": "Pide cambios o pulsa Intro para aceptar"
+    "followUpPlaceholder": "Pide cambios o pulsa Intro para aceptar",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "Prompt del sistema personalizado",
       "desc": "Instrucciones adicionales añadidas al prompt del sistema predeterminado"
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "Mostrar títulos de pestañas por defecto",

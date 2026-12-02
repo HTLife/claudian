@@ -122,6 +122,8 @@ export interface ClaudianSettings {
   excludedTags: string[];
   mediaFolder: string;
   systemPrompt: string;
+  /** Right-click Inline Edit presets, one `Label | instruction` per line. */
+  inlineEditPresets: string;
 
   // Environment
   sharedEnvironmentVariables: string;

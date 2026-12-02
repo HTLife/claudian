@@ -46,7 +46,8 @@ import { registerFileLinkHandler } from '@/utils/fileLink';
 import { getEditorView } from '@/utils/obsidianCompat';
 
 export type InlineEditContext =
-  | { mode: 'selection'; selectedText: string }
+  /** `presetInstruction` submits on open, as if typed (right-click presets). */
+  | { mode: 'selection'; selectedText: string; presetInstruction?: string }
   | { mode: 'cursor'; cursorContext: CursorContext };
 
 const showInlineEdit = StateEffect.define<{
@@ -350,6 +351,8 @@ export class InlineEditSession {
   private releaseKeyHandler: (() => void) | null = null;
   private selectionListener: ((e: Event) => void) | null = null;
   private instructionDraft = '';
+  /** A preset instruction not yet submitted; cleared once the first composer sends it. */
+  private pendingPresetInstruction: string | null = null;
   private inputPlaceholder: string | null = null;
   /** The provider the model chip shows; requests wait until its service runs. */
   private pickedProviderId: ProviderId;
@@ -409,6 +412,7 @@ export class InlineEditSession {
       this.selectedText = '';
     } else {
       this.selectedText = editContext.selectedText;
+      this.pendingPresetInstruction = editContext.presetInstruction?.trim() || null;
     }
 
     this.#updatePositionsFromEditor();
@@ -557,6 +561,12 @@ export class InlineEditSession {
     });
     this.inputEl = inputEl;
     inputEl.value = this.instructionDraft;
+    const presetInstruction = this.pendingPresetInstruction;
+    if (presetInstruction) {
+      this.pendingPresetInstruction = null;
+      this.instructionDraft = presetInstruction;
+      inputEl.value = presetInstruction;
+    }
 
     this.spinnerEl = inputWrap.createDiv({ cls: 'claudian-inline-spinner claudian-hidden' });
     this.modelToolbarEl = inputWrap.createDiv({ cls: 'claudian-input-toolbar claudian-inline-model-toolbar' });
@@ -628,6 +638,8 @@ export class InlineEditSession {
       },
     };
     if (this.reply) this.#showAgentReply();
+    // Deferred: the composer renders inside an editor update, which cannot dispatch.
+    if (presetInstruction) window.setTimeout(() => { void this.generate(); }, 0);
     return container;
   }
 

@@ -27,6 +27,12 @@ export const DEFAULT_CLAUDIAN_SETTINGS: ClaudianSettings = {
   excludedTags: [],
   mediaFolder: '',
   systemPrompt: '',
+  inlineEditPresets: [
+    'Fix grammar | Fix grammar, spelling and punctuation. Keep the meaning, tone and Markdown formatting.',
+    'Make concise | Make this more concise without losing information. Keep the Markdown formatting.',
+    'Polish | Improve clarity and flow so it reads naturally. Keep the meaning and Markdown formatting.',
+    'Translate to English | Translate this into natural English. Keep the Markdown formatting.',
+  ].join('\n'),
 
   sharedEnvironmentVariables: '',
   envSnippets: [],

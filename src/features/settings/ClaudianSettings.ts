@@ -540,6 +540,26 @@ export class ClaudianSettingTab extends PluginSettingTab {
       });
 
     new AccessibleSetting(container)
+      .setName(t('settings.inlineEditPresets.name'))
+      .setDesc(t('settings.inlineEditPresets.desc'))
+      .setClass('claudian-settings-textarea')
+      .addTextArea((text) => {
+        text
+          .setPlaceholder(t('settings.inlineEditPresets.name'))
+          .setValue(textDraft.inlineEditPresets)
+          .onChange((value) => {
+            this.textEdits.schedule('inlineEditPresets', (settings) => {
+              settings.inlineEditPresets = value;
+            });
+          });
+        text.inputEl.rows = 6;
+        text.inputEl.cols = 50;
+        text.inputEl.addEventListener('blur', () => {
+          void this.textEdits.flush();
+        });
+      });
+
+    new AccessibleSetting(container)
       .setName(t('settings.excludedTags.name'))
       .setDesc(t('settings.excludedTags.desc'))
       .setClass('claudian-settings-textarea')

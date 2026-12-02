@@ -52,7 +52,7 @@ import { ChatViewPublisher } from './features/chat/workspace/ChatViewPublisher';
 import { registerFileMenu } from './features/chat/workspace/fileMenu';
 import { VaultContentEvents } from './features/chat/workspace/VaultContentEvents';
 import { ZenModeController } from './features/chat/zen/ZenModeController';
-import { createInlineEditCommand } from './features/inline-edit/inlineEditCommand';
+import { createInlineEditCommand, registerInlineEditPresetMenu } from './features/inline-edit/inlineEditCommand';
 import { InlineEditSessionOwner } from './features/inline-edit/InlineEditSessionOwner';
 import { ClaudianSettingTab } from './features/settings/ClaudianSettings';
 import { getBuiltInProviderDefaultConfigs } from './providers/defaultProviderConfigs';
@@ -153,11 +153,13 @@ export default class ClaudianPlugin extends Plugin {
         },
       });
 
-      this.addCommand(createInlineEditCommand({
+      const inlineEditDeps = {
         host: this.featureHost,
         component: this,
         sessions: this.inlineEditSessions,
-      }));
+      };
+      this.addCommand(createInlineEditCommand(inlineEditDeps));
+      registerInlineEditPresetMenu(inlineEditDeps, eventRef => this.registerEvent(eventRef));
 
       for (const command of createChatTabCommands({ workspace: this.app.workspace, views: this.views })) {
         this.addCommand(command);

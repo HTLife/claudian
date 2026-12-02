@@ -783,7 +783,8 @@
     "retryFallback": "Error - try again",
     "replyPlaceholder": "Reply to continue...",
     "noResponseFallback": "No response from agent",
-    "followUpPlaceholder": "Ask for changes, or press Enter to accept"
+    "followUpPlaceholder": "Ask for changes, or press Enter to accept",
+    "presetsMenu": "Claudian"
   },
   "settings": {
     "tabs": {
@@ -817,6 +818,10 @@
     "systemPrompt": {
       "name": "Custom system prompt",
       "desc": "Additional instructions appended to the default system prompt"
+    },
+    "inlineEditPresets": {
+      "name": "Right-click edit prompts",
+      "desc": "Shown under \"Claudian\" when right-clicking selected text. One per line: Label | instruction"
     },
     "showTabTitlesByDefault": {
       "name": "Show tab titles by default",
